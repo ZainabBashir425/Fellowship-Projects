@@ -1,69 +1,32 @@
-# React + TypeScript + Vite
+# Team Directory App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React + TypeScript + Vite + Tailwind CSS application to manage and view your team members.
 
-Currently, two official plugins are available:
+## 📖 Overview
+The Team Directory App displays a list of team members as cards (with name, role, email, and avatar).  
+You can:
+- Add new users
+- Search by name or role
+- Sort by name or role
+- Mark/unmark favorites (star icon)
+- View favorites at the top of the list
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🗂 Data Storage
+- Some initial users are stored in **`src/data/users.ts`**.
+- When you add new users using the **Add User** dialog, they are **only stored in the application state** (memory) and **will disappear on page reload**.
+- This happens because the app does not currently write back to `users.ts` or a database.  
 
-## Expanding the ESLint configuration
+## ⚙️ Tech Stack
+- **React** (UI components)
+- **TypeScript** (static typing)
+- **Vite** (fast dev build tool)
+- **Tailwind CSS** (styling)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Features
+- Display users in responsive cards.
+- Add new users via dialog form.
+- Search users by name or role.
+- Sort users A–Z, Z–A, or by role.
+- Mark users as favorites — favorites appear at the top.
+- Reusable components: **Card**, **Button**, **SearchBar**, **Dropdown**.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
